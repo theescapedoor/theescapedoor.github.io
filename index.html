@@ -279,9 +279,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 0 24px;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
       border-radius: var(--radius-pill);
       font-size: 15px;
       font-weight: 600;
@@ -315,24 +315,24 @@
 
     /* Hero Section */
     .hero {
-      padding: 96px 0 64px;
+      padding: 84px 0 56px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: 24px;
       align-items: center;
     }
 
     .hero-copy {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
     }
 
     .hero-title {
-      font-size: 48px;
+      font-size: 44px;
       line-height: 1.02;
       color: var(--ink);
       letter-spacing: -0.025em;
@@ -374,7 +374,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 430px;
+      min-height: 400px;
     }
 
     .stage-badge {
@@ -399,7 +399,7 @@
 
     #book-canvas-wrap {
       width: 100%;
-      height: 420px;
+      height: 390px;
       position: relative;
       cursor: grab;
       touch-action: pan-y;
@@ -1010,7 +1010,6 @@
             </div>
             <div class="hero-meta">
               <span>30 Chapters &middot; 7 Parts</span>
-              <span>&bull;</span>
               <span>Hardcover ISBN 979-8-1424-9095-7</span>
             </div>
           </div>
@@ -1497,7 +1496,7 @@
         new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
       );
       shadowPlane.rotation.x = -Math.PI / 2;
-      shadowPlane.position.y = -1.78;
+      shadowPlane.position.y = -1.62;
       scene.add(shadowPlane);
 
       const PRESETS = {
@@ -1572,7 +1571,7 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         const isNarrow = w < 440;
-        camera.position.z = isNarrow ? 5.95 : 5.45;
+        camera.position.z = isNarrow ? 7.35 : 6.75;
         camera.updateProjectionMatrix();
       }
       resize();
@@ -1598,7 +1597,7 @@
 
         bookGroup.rotation.y = curY + (autoSpin || isDragging ? 0 : idleBreath);
         bookGroup.rotation.x = curX;
-        bookGroup.position.y = 0.12 + idleFloat;
+        bookGroup.position.y = 0.24 + idleFloat;
 
         const shadowScale = 1 - idleFloat * 0.65;
         shadowPlane.scale.set(shadowScale, shadowScale, 1);
